@@ -1,0 +1,148 @@
+Class:
+class is a blueprint for creating objects. It defines a set of attributes and methods that the created objects (instances) will have.
+
+example: 
+
+class Person:
+    def __init__(self, name, age):  # Constructor method
+        self.name = name            # Instance variable
+        self.age = age
+
+    def greet(self):                # Method
+        print(f"Hello, my name is {self.name} and I am {self
+
+class Person: Defines a class named Person.
+__init__: A special method called a constructor, used to initialize object attributes.
+self: Refers to the current instance of the class.
+greet: A method that belongs to the class.
+
+ Creating an Object (Instance):
+ 
+ 
+p1 = Person("Chanchal", 30)
+p1.greet()
+# Output: Hello, my name is Chanchal and I am 30 years old.
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+How to handle exception in pyhton?where finally keword comes into play?
+
+This statement is used to catch the error in the error.So the program will not fail.It will continue the execution.
+This used when we want open resource.If math errror is present it will throw(zerodivisionerror),file is not present(FileNotFoundError).If we dont know
+which error generic exception we will keep.
+
+try Catch mechanism:
+
+def sum_two_numbers():
+    try:
+        a = int(input("Enter first number: "))
+        b = int(input("Enter second number: "))
+            result = a + b
+        print("Sum:", result)
+    
+    except ValueError:
+        print("Invalid input! Please enter numeric values.")
+    finally:
+        print("Execution completed.")
+		
+		
+with file exapmle:
+
+try:
+
+with Open("text.txt","r") as file:
+	content = file.read
+	print(content)
+except Exception as e
+	print(e)
+		
+------------------------------------------------------------------------------------------------------------------------------------------------------
+Assert(): is method which always expects condition should alsways true.If conditon is  false then test case will fail.
+
+example for assert():
+
+def sum(a,b)
+	return a+B
+	
+result= sum(3,4)
+assert result==5 // it will throw "AssertionError" at this line
+print("Test Passed")
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Diff between tuples and list:List is mutable,tuples are immutable.
+
+List
+A tuple is a collection of items that is:
+orderd,mutable,can have elements of different data type. repesent in ().
+
+my_List=[1,2,3]
+my List[0]=100 //updating the value at 0th index after this if we print this
+print(my List[0]) //output:[100,2,3]
+
+my_List.append(8) //adding one more element at last
+print(my List) // output will be [100,2,3,8]
+
+my_List.pop(1) //remve the first element.
+print(my List) // output will be [2,3,8]
+
+Tuple:
+A tuple is a collection of items that is:
+orderd,immutable,can have elements of different data type. repesent in ().
+ordered(indexing)
+example of tupple:
+
+my_tuple=(1,2,3)
+my_tuple[0]=100 //not allowed 'tuple' object is immutable.
+print(my_tuple)
+
+When to use: Tuples can be used as keys in dictionaries (lists cannot).When the structure is known and constant
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+Built in data types:
+
+integer,float,dictionary,List,Tuple,string,Boolean,sets.
+
+Set:Stores unordered, unique items(duplicates are not allowed).It is mutable(you can add or remove elements).
+
+my_set = {1, 2, 3, 4}
+print(my_set)  # Output: {1, 2, 3, 4}
+
+If you add duplicates, they are automatically removed:
+
+my_set = {1, 2, 2, 3}
+print(my_set)  # Output: {1, 2, 3}
+
+
+set1 = {1, 2, 3}
+set2 = {3, 4, 5}
+
+# Union
+print(set1 | set2)  # {1, 2, 3, 4, 5}
+
+# Intersection
+print(set1 & set2)  # {3}
+
+# Difference
+print(set1 - set2)  # {1, 2}
+
+# Add an element
+set1.add(6)
+
+# Remove an element
+set1.remove(2)
+
+# Check membership
+print(3 in set1)  # True
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Dictionary: A dictionary is a Python data structure that stores data in key-value pairs.
+Keys are unique.Values can be of any data type.They are mutable — you can add, update, or delete items.
+
+data={"name":"Chanchal","Age":25}
+#accessing value
+print data["name"]  # Output: Chanchal
+#adding new key value pair
+data["grade"]="A"
+#updating value
+data["name"]="ShSHSH"
+print(data)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+pyhthon decorators:

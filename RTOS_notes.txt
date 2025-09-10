@@ -1,0 +1,6 @@
+1)Bare-Metal Programming:
+
+--> Super Loop OR Main Loop:is a program that executes with single thread that processes multiple tasks in a sequential order.
+The thread execures continously executes pending task one after another.
+
+z

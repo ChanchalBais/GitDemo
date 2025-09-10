@@ -1,0 +1,131 @@
+Can you explain the automation frameworkyou have worked on :its structure and key components?
+
+Automation Framework Structure (Pytest + Selenium):
+
+1.Directory Structure:
+
+convergence_automation/
+
+tests/      		#contains all the test cases
+-->tests_login.py
+-->test_data_flow.py
+
+pages/				#Page Object Model Classes
+
+-->login_page.py
+-->dashboard_page.py
+
+utils/ 				#utility functions(e.g. config.logging)
+-->config.py
+-->logger.py
+
+fixtures/			#pytest fixtures for setup/teardown
+-->browser_setuo.py 
+
+reports/			#test execution reports
+-->pytest_html_report.html
+
+cnftest.py				#global fixtures and hooks
+-->requirements.txt		#python dependencies
+-->convergence.ini		#pytest configurations
+-->README.md			#Project Documentation	
+
+2. Key Components Explained:
+tests/:Contains all test scripts organized by  module.
+pages/:Implements the Page Object Model (POM)
+utils/:Stores reusable utilities like  data handlers
+fixtures/:Contains reusable Pytest fixtures for browser setup, login, etc
+conftest.py:Centralized fixture management and hooks for Pytest
+pytest.ini:Configuration for Pytest (e.g., markers, logging, test paths)
+reports/: Stores HTML for test execution.
+
+3. Framework Features You Can Highlight:
+
+Page Object Model (POM): Improves maintainability by separating UI logic or pages from test logic.
+Pytest Fixtures: Used for browser setup, teardown, login sessions, etc.
+Parameterized Tests: Using @pytest.mark.parametrize for data-driven testing.
+Cross-browser Testing: Easily configurable using WebDriver options.
+HTML Reporting: Integrated with pytest-html.
+CI/CD Integration: Compatible with Jenkins/GitLab for automated test execution.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+I worked on a custom automation framework built using Selenium and Pytest. 
+With a modular structure including page objects, fixtures, and utilities.
+Integrated it with JIRA for defect tracking, and used it for function and regression testing.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Selenium:automates browser.
+Used for web UI automation-the automatic execution of the actions performed in a web browser window.
+Used for robust and browser based regression testing.
+
+-->Inorder to write your own test scripts it is essential to HTML down structure and how to pass it.
+
+*CROSS BROWSER SUPPORT:
+
+The selenium webDriver supports various browsers,including firefox,chrome,Internet Explorer,and Safari.This important because
+it ensures that selenium script can be run on any broswer.
+
+Absolute Path:
+
+Starts with a full URL (https://...)
+Points to a resource on a specific domain
+Always refers to the same location, regardless of where the HTML file is.
+
+Relative Path:
+
+Starts with ./ or ../ or just the folder/file name
+Depends on the location of the current HTML file
+Easier to use for internal resources during development
+
+Can you explain how these mismatches in interpreters or library versions lead to such errors? What's happening behind the scenes when your code tries to use a library that isn't properly aligned with its environment? 
+-->When you encounter errors like AttributeError or ModuleNotFoundError, it often points to a discrepancy between the Python interpreter your code is running with and the environment where your libraries are installed. 
+So, the synchronization ensures that the Python interpreter executing your script has access to the correct versions of the libraries it expects, installed in the correct location. 
+
+-->What's a common and highly recommended tool or method in Python development that helps ensure your project's dependencies are isolated and aligned with a specific interpreter version?
+A very common and highly recommended practice to ensure your Python interpreter and libraries are perfectly synchronized for a project is to use virtual environments. A virtual environment creates an isolated space for your Python project, meaning any libraries you install within it are specific to that environment and won't interfere with other projects or your system's global Python installation.
+
+-->when you click a download link, the browser usually prompts you for a save location or automatically saves the file to a default folder. 
+
+How does Selenium, by default, handle this file saving process, and why might that be a challenge when you're trying to automate the download programmatically?
+
+When you click a download link with Selenium, Selenium itself doesn't directly handle the file saving process in the same way a human user's browser does. By default, Selenium doesn't have a built-in method to 'catch' the file download and save it to a specific location on your system.
+
+This is a challenge because if you just click the download button, the file might be downloaded to the browser's default download directory, or the browser might even pop up a download dialog that Selenium can't directly interact with. This makes it difficult to know where the file went or to ensure it's saved in a predictable location for your script to access later.
+
+-->Could you explain why passing the driver object to the constructor and assigning it to self.driver is a good practice for encapsulating elements and actions within that specific page object? What does it allow the methods within that class to do?
+it helps in accessing the attributes of the class.you encapsulate all the elements and actions related to that specific page within the class. This means:
+
+The page object becomes self-contained, managing its own interactions.
+You avoid passing the driver around in every method call.
+You can easily reuse the same driver instance across multiple page objects.
+
+
+Different exception in selenium:
+1)ElementNotVisibleException: This ecxeption will be thrown.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+-->Invoking a browser:
+
+from selenium import webdriver
+
+driver = webdriver.Chrome(executable_path = "give path weher be=rwsere.exe file is located till extension")
+driver.maximize_window()
+print(driver.title)
+driver.close()
+
+we can use driver.quit() also but it will close the tabs also whatever is opened in it.
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+

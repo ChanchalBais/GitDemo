@@ -1,0 +1,45 @@
+-->Fixture: Fixture in pytest are function which setups the test enviroment and do cleanup afterwards.This function helps in managing the test dependencies,
+setup,teardown and can reusable across multiple test cases.
+
+Example:
+
+@pytest.fixture
+def sample_data():
+	data={"name":"Chanchal",age:27} //creating dictionary in key value pair
+	yield data   # as soon as yield come the control will go to test case(yield will provide the value to test case) and then after execution this teardown logic will execute at last.
+	#return data so after yield nothing keyword retun will be ignored.it wouldnt execute.
+	
+# Now we will create one test case and call the fixture(i.e. function which is annoted as fixture) as an arguement.
+
+def tes_example(sample_data):
+ assert sample_data["name"]=="Chanchal" //validating the data using assertion
+ assert sample_data["age"]==27 //validating the data using assertion
+ print("Succesfully executed")
+ -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ mark parameterise or pytest.mark:
+ 
+ @pytest.mark.parametrize is a Pytest decorator  that allows you to run the same test function multiple times with different sets of input data.
+ It's a way to avoid code duplication and test multiple.It is used to test multiple inputs without writing separate test functions.
+ 
+ Example:
+ 
+ import pytest
+ 
+ def add(a,b):
+	return a+b
+# parameterize test
+ @pytest.mark.parameterize(a,b,expected,[
+  (3,3,6),
+  (1,2,3),
+  (-1,1,0)])
+  
+  def test_data(a,b,expected):
+	assertadd(a,b)==expected
+	
+What this does:
+It runs test_add four times, each with different values of a, b, and expected.
+If any test fails, pytest will show which input caused the failure.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------	
+
+ 
+ 
